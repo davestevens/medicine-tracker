@@ -53,8 +53,13 @@ summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:p
 .meds{display:grid;gap:12px;padding-bottom:16px}
 .med{display:grid;grid-template-columns:44px 2fr 1fr 1fr 1.4fr auto;gap:8px;align-items:end}
 .med label{font-size:13px;color:var(--mute);display:grid;gap:2px}
+.med input{color:var(--ink)}
 .med input[type=color]{padding:2px;width:44px}
-@media(max-width:640px){.med{grid-template-columns:44px 1fr 1fr;padding-bottom:12px;border-bottom:1px solid var(--line)}}
+@media(max-width:640px){
+  .med{grid-template-columns:44px 1fr 1fr;grid-template-areas:"c n n" "x x g" "d d r";padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .med>:nth-child(1){grid-area:c}.med>:nth-child(2){grid-area:n}.med>:nth-child(3){grid-area:x}
+  .med>:nth-child(4){grid-area:g}.med>:nth-child(5){grid-area:d}.med>:nth-child(6){grid-area:r}
+}
 .note{font-size:13px;color:var(--mute);margin-top:24px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;display:none;gap:12px;align-items:center;max-width:calc(100% - 32px);z-index:10}
 .toast.show{display:flex}.toast button{background:transparent;color:inherit;border-color:currentColor;min-height:36px}

@@ -1,8 +1,9 @@
-name: Deploy to GitHub Pages
+name: Deploy page to GitHub Pages
 
 on:
   push:
     branches: [main]
+    paths-ignore: ['worker/**']
   workflow_dispatch:
 
 permissions:
@@ -23,9 +24,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Collect site files
+        env:
+          API_BASE: ${{ vars.API_BASE }}
         run: |
           mkdir _site
-          cp index.html app.js config.js style.css _site/
+          cp index.html app.js style.css _site/
+          # Point the page at the Worker (repo Settings → Secrets and variables → Actions → Variables).
+          printf 'export const API_BASE = %s;\n' "$(jq -Rn --arg v "${API_BASE%/}" '$v')" > _site/config.js
+          cat _site/config.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

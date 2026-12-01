@@ -1,0 +1,16 @@
+name = "medicine-tracker"
+main = "src/index.js"
+compatibility_date = "2025-11-01"
+
+[vars]
+# Pages that may call this API (comma separated). Add your custom domain here if you use one.
+ALLOWED_ORIGINS = "https://davestevens.github.io,http://localhost:5050"
+
+[[durable_objects.bindings]]
+name = "TRACKER"
+class_name = "Tracker"
+
+# SQLite-backed Durable Objects are available on the Workers Free plan.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Tracker"]
