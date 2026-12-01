@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Medicine Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<!-- Shown when there's no tracker in the URL -->
+<main id="home" hidden>
+  <header><h1>Medicine tracker</h1></header>
+  <div class="panel">
+    <p>Track when each medicine was given and when the next dose is allowed. Start a tracker, then share its link with anyone who's helping look after them. Everyone with the link sees the same doses, live, and can log them too.</p>
+    <button class="primary" id="create">Start a new tracker</button>
+    <div id="recentWrap" hidden>
+      <h2 style="margin-top:28px">Your trackers on this device</h2>
+      <ul class="recent" id="recent"></ul>
+    </div>
+  </div>
+</main>
+
+<!-- Shown when Firebase isn't configured yet -->
+<main id="setup" hidden>
+  <header><h1>Medicine tracker</h1></header>
+  <div class="panel"><p><strong>Almost there.</strong> This copy has no database configured. Add your Firebase web config to <code>config.js</code>. See the README for the steps.</p></div>
+</main>
+
+<!-- Loading / not found -->
+<main id="status" hidden><div class="panel"><p id="statusMsg">Loading…</p><a href="./" id="statusHome" hidden>Back to start</a></div></main>
+
+<!-- The tracker itself -->
+<main id="tracker" hidden>
+<header>
+  <h1 id="title">Medicine tracker</h1>
+  <div class="meta"><span class="sync" id="sync">Live</span><span class="clock" id="clock"></span><button id="share">Share</button></div>
+</header>
+<section class="cards" id="cards"></section>
+<h2>Last 12 hours and next 12 hours</h2>
+<div class="fig" id="fig"><svg id="tl" role="img" aria-label="Timeline of doses given and when each medicine can next be given"></svg></div>
+<h2>Doses given</h2>
+<ul class="log" id="log"></ul>
+
+<details id="sharing"><summary>Sharing</summary>
+  <p class="sub" style="margin-top:0">Anyone with this link can see and log doses. Only share it with people you trust, and keep it out of public places.</p>
+  <p class="share-url" id="shareUrl"></p>
+  <div class="row" style="padding-bottom:16px"><button id="copyLink">Copy link</button></div>
+</details>
+
+<details id="settings"><summary>Medicines and dose rules</summary>
+  <label class="field">Tracker name (e.g. who it's for)<input id="trackerName" maxlength="80"></label>
+  <label class="field">Your name, shown next to doses you log (saved on this device)<input id="myName" maxlength="40" placeholder="e.g. Mum"></label>
+  <p class="sub" style="margin-top:0">Set these from the packet or your doctor's advice for their age and weight. "Per 24 h" counts any rolling 24 hours, not the calendar day.</p>
+  <div class="meds" id="meds"></div>
+  <div class="row" style="padding-bottom:16px"><button id="addMed">Add a medicine</button></div>
+</details>
+
+<details id="data"><summary>Import or export</summary>
+  <p class="sub" style="margin-top:0">Export saves this tracker's medicines and doses as a file. Import adds medicines and doses from an export (or from the old single-page tracker's data); anything already here is kept.</p>
+  <div class="row"><button id="export">Export</button></div>
+  <p class="sub">Paste exported data to import:</p>
+  <textarea id="importText" aria-label="Data to import"></textarea>
+  <div class="row" style="padding:8px 0 16px"><button id="import">Import</button></div>
+</details>
+
+<p class="note">Always follow the dose on the packet or from your GP or pharmacist. Not sure, or symptoms worrying you? Call NHS 111.</p>
+</main>
+</div>
+<div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="undo">Undo</button></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
